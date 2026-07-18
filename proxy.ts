@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   try {
     // Check if the user is authenticated by calling the BetterAuth get-session endpoint
     const response = await fetch(new URL("/api/auth/get-session", request.nextUrl.origin).toString(), {
