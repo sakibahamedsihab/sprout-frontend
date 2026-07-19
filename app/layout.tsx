@@ -4,6 +4,8 @@ import "./globals.css";
 import QueryProvider from "@/components/providers/QueryProvider";
 import { Providers } from "./providers";
 import { ToastProvider } from "@/components/ui/useToast";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -26,7 +28,11 @@ export default function RootLayout({
         <Providers>
           <QueryProvider>
             <ToastProvider>
-              {children}
+              <Navbar />
+              <main className="flex-1">
+                {children}
+              </main>
+              <Footer />
             </ToastProvider>
           </QueryProvider>
         </Providers>
