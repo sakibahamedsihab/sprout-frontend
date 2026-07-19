@@ -4,34 +4,26 @@ export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): 
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
   const headers = new Headers(options.headers);
 
-  // 1. Fetch session to ensure valid auth state
-  const { data: sessionData } = await authClient.getSession();
-
-  // 2. Extract token
-  // BetterAuth typically stores the session token in cookies.
-  // In a browser environment, we can extract it directly to pass as a Bearer token.
+  // Get a signed JWT from BetterAuth's jwt plugin (/api/auth/token endpoint)
   let token = "";
-  
-  if (typeof document !== "undefined") {
-    const cookies = document.cookie.split("; ");
-    // The default cookie name for BetterAuth session
-    const sessionCookie = cookies.find(row => row.startsWith("better-auth.session_token="));
-    if (sessionCookie) {
-      token = sessionCookie.split("=")[1];
+  try {
+    const tokenResult = await (authClient as any).token();
+    if (tokenResult?.data?.token) {
+      token = tokenResult.data.token;
     }
+  } catch {
+    // no token — request goes unauthenticated
   }
 
-  // 3. Attach Authorization: Bearer header if token exists
   if (token) {
     headers.set("Authorization", `Bearer ${token}`);
   }
 
-  // Set default Content-Type for JSON
+  // Don't manually set Content-Type for FormData — browser handles boundary
   if (!(options.body instanceof FormData) && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
 
-  // 4. Perform the fetch
   const response = await fetch(`${baseUrl}${endpoint}`, {
     ...options,
     headers,
