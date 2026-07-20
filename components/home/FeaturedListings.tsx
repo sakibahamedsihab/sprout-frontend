@@ -5,6 +5,7 @@ import { PlantCard } from "../plants/PlantCard";
 import { SkeletonCard } from "../plants/SkeletonCard";
 import { Button } from "../ui/Button";
 import { ArrowRight } from "lucide-react";
+import { ErrorState } from "../ui/ErrorState";
 import Link from "next/link";
 
 export function FeaturedListings() {
@@ -28,9 +29,7 @@ export function FeaturedListings() {
         </div>
 
         {isError && (
-          <div className="text-center py-10 text-red-500">
-            Failed to load featured plants.
-          </div>
+          <div className="py-12"><ErrorState message="Failed to load featured plants." /></div>
         )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

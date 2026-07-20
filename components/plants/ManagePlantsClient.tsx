@@ -11,6 +11,7 @@ import { Card } from "@/components/ui/Card";
 import { DeleteConfirmModal } from "@/components/ui/DeleteConfirmModal";
 import { Eye, Trash2, Plus } from "lucide-react";
 import { useToast } from "@/components/ui/useToast";
+import { ErrorState } from "@/components/ui/ErrorState";
 import { PlantData } from "@/lib/api/plants";
 
 export default function ManagePlantsClient() {
@@ -29,11 +30,7 @@ export default function ManagePlantsClient() {
   }
 
   if (isError) {
-    return (
-      <div className="text-center py-24 text-red-500">
-        Failed to load your plants. Please try again.
-      </div>
-    );
+    return <ErrorState message="Failed to load your plants. Please try again." onRetry={() => window.location.reload()} />;
   }
 
   const handleDelete = async () => {

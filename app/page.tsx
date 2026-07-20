@@ -8,6 +8,13 @@ import { HowItWorks } from "@/components/home/HowItWorks";
 import { BlogHighlights } from "@/components/home/BlogHighlights";
 import { NewsletterSignup } from "@/components/home/NewsletterSignup";
 
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Sprout | Your Plant Marketplace",
+  description: "Buy, sell, and swap rare and everyday plants with thousands of passionate plant lovers.",
+};
+
 export default function Home() {
   return (
     <div className="flex flex-col w-full">

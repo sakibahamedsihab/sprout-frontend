@@ -9,6 +9,7 @@ import { SkeletonCard } from "../plants/SkeletonCard";
 import { Input } from "../ui/Input";
 import { Button } from "../ui/Button";
 import { Search, SlidersHorizontal, Leaf } from "lucide-react";
+import { ErrorState } from "../ui/ErrorState";
 
 // Wrap in Suspense to avoid deopt issues with useSearchParams
 export function ExploreClient() {
@@ -124,7 +125,7 @@ function ExploreClientContent() {
             ))}
           </div>
         ) : status === "error" ? (
-          <div className="text-center py-12 text-red-500">Failed to load plants.</div>
+          <div className="py-12"><ErrorState message="Failed to load plants." onRetry={() => window.location.reload()} /></div>
         ) : data.pages[0].data.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-24 text-center">
             <div className="w-16 h-16 bg-[var(--color-surface)] rounded-full flex items-center justify-center mb-4">

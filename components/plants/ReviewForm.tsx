@@ -64,7 +64,9 @@ export function ReviewForm({ onSubmit, isSubmitting }: ReviewFormProps) {
         </span>
       </div>
 
+      <label htmlFor="review-comment" className="sr-only">Review Comment</label>
       <textarea
+        id="review-comment"
         value={comment}
         onChange={(e) => setComment(e.target.value)}
         placeholder="Share your thoughts about this plant..."

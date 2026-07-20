@@ -104,10 +104,11 @@ export default function AddPlantForm() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1 text-[var(--color-foreground)]">
+            <label htmlFor="category" className="block text-sm font-medium mb-1 text-[var(--color-foreground)]">
               Category
             </label>
             <select
+              id="category"
               className={`w-full px-4 py-2 rounded-lg border bg-[var(--color-surface)] text-[var(--color-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-colors ${
                 errors.category ? "border-red-500" : "border-[var(--color-border)]"
               }`}
@@ -137,7 +138,9 @@ export default function AddPlantForm() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4">Full Description</h2>
         <div>
+          <label htmlFor="fullDescription" className="sr-only">Full Description</label>
           <textarea
+            id="fullDescription"
             className={`w-full px-4 py-2 rounded-lg border bg-[var(--color-surface)] text-[var(--color-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-colors h-32 resize-none ${
               errors.fullDescription ? "border-red-500" : "border-[var(--color-border)]"
             }`}
@@ -170,10 +173,11 @@ export default function AddPlantForm() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1 text-[var(--color-foreground)]">
+            <label htmlFor="difficulty" className="block text-sm font-medium mb-1 text-[var(--color-foreground)]">
               Difficulty
             </label>
             <select
+              id="difficulty"
               className={`w-full px-4 py-2 rounded-lg border bg-[var(--color-surface)] text-[var(--color-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-colors ${
                 errors.care?.difficulty ? "border-red-500" : "border-[var(--color-border)]"
               }`}
