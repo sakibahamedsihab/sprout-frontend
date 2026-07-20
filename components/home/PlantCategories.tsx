@@ -1,11 +1,11 @@
 import Link from "next/link";
 
 const categories = [
-  { name: "Indoor", id: "indoor", image: "https://images.unsplash.com/photo-1416879598555-2272af19d9b6?q=80&w=600&auto=format&fit=crop" },
-  { name: "Outdoor", id: "outdoor", image: "https://images.unsplash.com/photo-1584589167171-5476ce69165f?q=80&w=600&auto=format&fit=crop" },
+  { name: "Indoor", id: "indoor", image: "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=800&q=80" },
+  { name: "Outdoor", id: "outdoor", image: "https://images.unsplash.com/photo-1632207691143-643e2a9a9361?w=800&q=80" },
   { name: "Succulent", id: "succulent", image: "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?q=80&w=600&auto=format&fit=crop" },
-  { name: "Rare Finds", id: "rare", image: "https://images.unsplash.com/photo-1599598425947-3300262119ff?q=80&w=600&auto=format&fit=crop" },
-  { name: "Accessories", id: "accessories", image: "https://images.unsplash.com/photo-1592424050215-ee9f61b36952?q=80&w=600&auto=format&fit=crop" },
+  { name: "Rare Finds", id: "rare", image: "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=800&q=80" },
+  { name: "Accessories", id: "accessories", image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=800&q=80" },
 ];
 
 export function PlantCategories() {

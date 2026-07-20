@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Leaf, Menu, X, User as UserIcon, LogOut } from "lucide-react";
+import { Leaf, Menu, X, User as UserIcon, LogOut, Sparkles, Stethoscope } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { Button } from "../ui/Button";
 
@@ -51,17 +51,26 @@ export function Navbar() {
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-6">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-sm font-medium transition-colors hover:text-[var(--color-primary)] ${
-                  pathname === link.href ? "text-[var(--color-primary)]" : "text-[var(--color-muted)]"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const isAI = link.href === "/matchmaker" || link.href === "/plant-doctor";
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`flex items-center gap-1.5 text-sm font-medium transition-all ${
+                    isAI
+                      ? "text-emerald-600 hover:text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-full border border-emerald-100 shadow-sm"
+                      : pathname === link.href
+                      ? "text-[var(--color-primary)]"
+                      : "text-[var(--color-muted)] hover:text-[var(--color-primary)]"
+                  }`}
+                >
+                  {link.href === "/matchmaker" && <Sparkles className="h-4 w-4" />}
+                  {link.href === "/plant-doctor" && <Stethoscope className="h-4 w-4" />}
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
 
           {/* Actions */}
@@ -122,20 +131,27 @@ export function Navbar() {
       {isMobileMenuOpen && (
         <div className="md:hidden border-t border-[var(--color-border)] bg-[var(--color-surface)] animate-in slide-in-from-top-2 duration-200">
           <div className="space-y-1 px-4 pb-3 pt-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={closeMobileMenu}
-                className={`block rounded-md px-3 py-2 text-base font-medium transition-colors ${
-                  pathname === link.href
-                    ? "bg-[var(--color-primary-light)]/10 text-[var(--color-primary)]"
-                    : "text-[var(--color-muted)] hover:bg-[var(--color-surface)] hover:text-[var(--color-foreground)]"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const isAI = link.href === "/matchmaker" || link.href === "/plant-doctor";
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={closeMobileMenu}
+                  className={`flex items-center gap-2 rounded-md px-3 py-2 text-base font-medium transition-colors ${
+                    isAI
+                      ? "bg-emerald-50 text-emerald-700 border border-emerald-100/50 mt-1 mb-1"
+                      : pathname === link.href
+                      ? "bg-[var(--color-primary-light)]/10 text-[var(--color-primary)]"
+                      : "text-[var(--color-muted)] hover:bg-[var(--color-surface)] hover:text-[var(--color-foreground)]"
+                  }`}
+                >
+                  {link.href === "/matchmaker" && <Sparkles className="h-5 w-5" />}
+                  {link.href === "/plant-doctor" && <Stethoscope className="h-5 w-5" />}
+                  {link.label}
+                </Link>
+              );
+            })}
             
             {session ? (
               <>
