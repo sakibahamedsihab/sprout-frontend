@@ -84,9 +84,13 @@ export function Navbar() {
                   <div className="relative">
                     <button
                       onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-dark)] transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-light)] focus:ring-offset-2"
+                      className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-dark)] transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-light)] focus:ring-offset-2 overflow-hidden"
                     >
-                      {session.user.name?.charAt(0).toUpperCase() || <UserIcon className="h-4 w-4" />}
+                      {session.user.image ? (
+                        <img src={session.user.image} alt={session.user.name || "User"} className="h-full w-full object-cover" />
+                      ) : (
+                        session.user.name?.charAt(0).toUpperCase() || <UserIcon className="h-4 w-4" />
+                      )}
                     </button>
                     {isUserMenuOpen && (
                       <div className="absolute right-0 mt-2 w-48 rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5">
